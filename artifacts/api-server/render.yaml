@@ -1,0 +1,20 @@
+# render.yaml — Render deployment configuration for KrishiApp Flask API
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: krishiapp-api
+    runtime: python
+    region: singapore   # closest to Bangladesh; change to frankfurt if preferred
+    plan: free          # upgrade to starter for always-on (free sleeps after 15min)
+
+    buildCommand: pip install -r requirements.txt && python init_database.py
+    startCommand: gunicorn "api:create_app()" --bind "0.0.0.0:$PORT" --workers 2 --timeout 60
+
+    envVars:
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: API_KEY
+        generateValue: true   # Render auto-generates a random value; copy it into config.dart
