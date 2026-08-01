@@ -25,15 +25,6 @@ init_db()
 app = create_app()
 
 
-# ---------- Health Check ----------
-@app.route("/", methods=["GET"])
-def health():
-    return {
-        "status": "ok",
-        "message": "KrishiApp API Running"
-    }, 200
-# ----------------------------------
-
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
     debug = os.environ.get("FLASK_DEBUG", "1") == "1"
